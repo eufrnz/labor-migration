@@ -4,6 +4,10 @@ import { PHONE_REGEX, isValidCnpj, isValidCpf, parseBrazilianDate } from "@/lib/
 /** Same rules and messages as the backend request DTOs. */
 const required = (label: string) => `O campo ${label} é obrigatório.`;
 
+const PASSWORDS_DIFFER = { path: ["passwordConfirmation"], message: "As senhas não conferem." };
+const passwordsMatch = (data: { password: string; passwordConfirmation: string }) =>
+  data.password === data.passwordConfirmation;
+
 const email = z
   .string()
   .trim()
@@ -19,12 +23,6 @@ const password = z
 
 const phone = z.string().min(1, required("telefone")).regex(PHONE_REGEX, "O telefone deve estar no formato (99) 99999-9999.");
 
-const withConfirmation = <T extends { password: string; passwordConfirmation: string }>(schema: z.ZodType<T>) =>
-  schema.refine((data) => data.password === data.passwordConfirmation, {
-    path: ["passwordConfirmation"],
-    message: "As senhas não conferem.",
-  });
-
 export const loginSchema = z.object({
   email,
   password: z.string().min(1, required("senha")),
@@ -32,8 +30,8 @@ export const loginSchema = z.object({
 });
 export type LoginInput = z.infer<typeof loginSchema>;
 
-export const workerRegisterSchema = withConfirmation(
-  z.object({
+export const workerRegisterSchema = z
+  .object({
     name: z.string().trim().min(1, required("nome completo")).max(100, "O campo nome completo não pode conter mais de 100 caracteres."),
     username: z
       .string()
@@ -53,14 +51,14 @@ export const workerRegisterSchema = withConfirmation(
     cpf: z.string().min(1, required("CPF")).refine(isValidCpf, "O CPF informado é inválido."),
     password,
     passwordConfirmation: z.string(),
-  }),
-);
+  })
+  .refine(passwordsMatch, PASSWORDS_DIFFER);
 export type WorkerRegisterInput = z.infer<typeof workerRegisterSchema>;
 
 export const COMPANY_INDUSTRIES = ["Buffet e festas", "Restaurante", "Bar", "Casa de show"] as const;
 
-export const companyRegisterSchema = withConfirmation(
-  z.object({
+export const companyRegisterSchema = z
+  .object({
     name: z.string().trim().min(1, required("nome da empresa")).max(100, "O campo nome da empresa não pode conter mais de 100 caracteres."),
     industry: z.enum(COMPANY_INDUSTRIES, { error: required("ramo") }),
     email,
@@ -68,14 +66,14 @@ export const companyRegisterSchema = withConfirmation(
     cnpj: z.string().min(1, required("CNPJ")).refine(isValidCnpj, "O CNPJ informado é inválido."),
     password,
     passwordConfirmation: z.string(),
-  }),
-);
+  })
+  .refine(passwordsMatch, PASSWORDS_DIFFER);
 export type CompanyRegisterInput = z.infer<typeof companyRegisterSchema>;
 
 export const forgotPasswordSchema = z.object({ email });
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
 
-export const resetPasswordSchema = withConfirmation(
-  z.object({ token: z.string().min(1), password, passwordConfirmation: z.string() }),
-);
+export const resetPasswordSchema = z
+  .object({ token: z.string().min(1), password, passwordConfirmation: z.string() })
+  .refine(passwordsMatch, PASSWORDS_DIFFER);
 export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;

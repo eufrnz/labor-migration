@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import IMask, { type InputMask } from "imask";
+import IMask from "imask";
+
+type MaskInstance = ReturnType<typeof IMask>;
 
 /** Masks used by the legacy app.js (the CNPJ mask had 15 digits — fixed, see FIXES.md). */
 export const MASKS = {
@@ -22,7 +24,7 @@ type MaskDefinition = (typeof MASKS)[keyof typeof MASKS];
  */
 export function useInputMask(mask: MaskDefinition, onAccept: (value: string) => void) {
   const inputRef = useRef<HTMLInputElement | null>(null);
-  const maskRef = useRef<InputMask | null>(null);
+  const maskRef = useRef<MaskInstance | null>(null);
   const acceptRef = useRef(onAccept);
 
   useEffect(() => {

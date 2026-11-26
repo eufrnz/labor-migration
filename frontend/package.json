@@ -1,12 +1,17 @@
 {
-  "name": "frontend",
+  "name": "labor-frontend",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write src",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "api:types": "openapi-typescript ../backend/target/openapi.json -o src/lib/api/schema.d.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",
