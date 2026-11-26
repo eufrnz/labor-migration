@@ -1,0 +1,24 @@
+labor:
+  jwt:
+    secret: test-secret-key-with-at-least-32-characters!!
+  validation:
+    email-dns: false
+  geocoding:
+    enabled: false
+  storage:
+    dir: ${java.io.tmpdir}/labor-test-storage
+    public-url: http://localhost:8080
+  mail:
+    from: test@labor.app
+    front-url: http://localhost:3000
+  cors:
+    allowed-origins: http://localhost:3000
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/labor_test
+    username: test
+    password: test
+  mail:
+    host: localhost
+    port: 2525

@@ -1,6 +1,7 @@
 package br.com.labor.dtos.auth;
 
 import br.com.labor.models.AccountType;
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.UUID;
 
 /**
@@ -14,6 +15,6 @@ public record AccountResponse(
         AccountType type,
         String name,
         String email,
-        String pictureUrl,
+        @Schema(nullable = true) String pictureUrl,
         boolean onboardingCompleted) {
 }
