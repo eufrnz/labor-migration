@@ -1,0 +1,17 @@
+# Perfil de produção: tudo via variáveis de ambiente, sem valores padrão para segredos.
+spring:
+  jpa:
+    properties:
+      hibernate:
+        generate_statistics: false
+
+springdoc:
+  api-docs:
+    enabled: ${LABOR_SWAGGER_ENABLED:true}
+  swagger-ui:
+    enabled: ${LABOR_SWAGGER_ENABLED:true}
+
+logging:
+  level:
+    root: INFO
+    br.com.labor: INFO

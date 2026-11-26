@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ported verbatim from the legacy resources/css/app.css. The Inter font is loaded with next/font in layout.tsx. */
+
+[aria-selected="true"] {
+  @apply bg-white text-gray-900 shadow-sm;
+}
+
+.box-login {
+  border-radius: 20px 20px 0px 0px;
+}
+
+.box-logo {
+  border-radius: 0px 0px 20px 20px;
+}
+
+.datepicker-cell.selected {
+  @apply bg-sky-600 text-white;
+}
+
+.datepicker-cell.selected:hover {
+  @apply bg-sky-700;
+}
+
+.datepicker-cell.today {
+  @apply bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-white font-semibold;
+}
+
+.datepicker-cell.today:hover {
+  @apply bg-sky-200 dark:bg-sky-900;
+}
+
+button[data-carousel-slide-to][aria-current="true"] {
+  @apply bg-sky-600 border-sky-600;
+}
+
+.shadow-labor {
+  box-shadow: 0 6px 22.8px 0 rgba(0, 0, 0, 0.06);
+}
+
+.bg-labor {
+  background: rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(6.300000190734863px);
+}
+
+.icon-btn {
+  background-color: transparent;
+}
+
+.box {
+  height: 80vh;
+}
+
+.border-match {
+  border-radius: 3rem;
+}
+
+.border-btn {
+  border-radius: 2rem;
+}
+
+.match-bg {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 100%);
+  backdrop-filter: blur(13.800000190734863px);
+}
+
+/* Liked-card animation */
+.floating-heart {
+  position: fixed;
+  bottom: -40px;
+  pointer-events: none;
+  animation-name: floatHeartUp;
+  animation-timing-function: ease-out;
+  opacity: 0.9;
+  z-index: 9999;
+}
+
+@keyframes floatHeartUp {
+  0% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1.6) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.swipe-right {
+  transform: translateX(400px) rotate(20deg);
+  transition: 0.3s ease;
+}
+
+.swipe-left {
+  transform: translateX(-400px) rotate(-20deg);
+  transition: 0.3s ease;
+}

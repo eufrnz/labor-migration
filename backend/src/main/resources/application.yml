@@ -1,0 +1,85 @@
+spring:
+  application:
+    name: labor-api
+  profiles:
+    default: dev
+  datasource:
+    url: ${LABOR_DB_URL}
+    username: ${LABOR_DB_USER}
+    password: ${LABOR_DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+        default_batch_fetch_size: 50
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+  jackson:
+    time-zone: America/Sao_Paulo
+    serialization:
+      write-dates-as-timestamps: false
+  mail:
+    host: ${LABOR_MAIL_HOST:localhost}
+    port: ${LABOR_MAIL_PORT:1025}
+    username: ${LABOR_MAIL_USER:}
+    password: ${LABOR_MAIL_PASSWORD:}
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-stacktrace: never
+
+labor:
+  jwt:
+    secret: ${LABOR_JWT_SECRET}
+    issuer: labor-api
+    access-ttl: 15m
+    refresh-ttl: 1d
+    remember-me-refresh-ttl: 30d
+    ws-ticket-ttl: 60s
+  cors:
+    allowed-origins: ${LABOR_CORS_ORIGINS:http://localhost:3000}
+  storage:
+    dir: ${LABOR_STORAGE_DIR:./storage}
+    public-url: ${LABOR_PUBLIC_URL:http://localhost:8080}
+  geocoding:
+    enabled: ${LABOR_GEOCODING_ENABLED:true}
+    base-url: https://nominatim.openstreetmap.org
+    user-agent: ${LABOR_GEOCODING_USER_AGENT:LaborApp/1.0}
+    timeout: 5s
+  mail:
+    from: ${LABOR_MAIL_FROM:no-reply@labor.app}
+    front-url: ${LABOR_FRONT_URL:http://localhost:3000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+  health:
+    mail:
+      enabled: false
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+    tags-sorter: alpha
+  default-produces-media-type: application/json
