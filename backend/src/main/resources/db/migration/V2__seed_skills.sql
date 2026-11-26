@@ -58,18 +58,18 @@ INSERT INTO seed_options VALUES
     ('Como você contribui para um ambiente de trabalho positivo?', 'Nunca', 1, 5);
 
 INSERT INTO skills (id, name, created_at, updated_at)
-SELECT UUID_TO_BIN(UUID()), s.skill_name, NOW(6), NOW(6)
+SELECT gen_random_uuid(), s.skill_name, NOW(), NOW()
 FROM (SELECT DISTINCT skill_name FROM seed_questions) s;
 
 INSERT INTO questions (id, skill_id, text, category, position, created_at, updated_at)
-SELECT UUID_TO_BIN(UUID()), sk.id, q.text, q.category, q.position, NOW(6), NOW(6)
+SELECT gen_random_uuid(), sk.id, q.text, q.category, q.position, NOW(), NOW()
 FROM seed_questions q
 JOIN skills sk ON sk.name = q.skill_name;
 
 INSERT INTO question_options (id, question_id, text, points, position, created_at, updated_at)
-SELECT UUID_TO_BIN(UUID()), q.id, o.text, o.points, o.position, NOW(6), NOW(6)
+SELECT gen_random_uuid(), q.id, o.text, o.points, o.position, NOW(), NOW()
 FROM seed_options o
 JOIN questions q ON q.text = o.question_text;
 
-DROP TEMPORARY TABLE seed_options;
-DROP TEMPORARY TABLE seed_questions;
+DROP TABLE seed_options;
+DROP TABLE seed_questions;

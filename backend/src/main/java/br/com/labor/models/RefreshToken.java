@@ -1,5 +1,7 @@
 package br.com.labor.models;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -13,6 +15,7 @@ import java.util.UUID;
 @Table(name = "refresh_tokens")
 public class RefreshToken extends CreatedOnlyEntity {
 
+    @JdbcTypeCode(SqlTypes.CHAR)
     @Column(name = "token_hash", length = 64, nullable = false, columnDefinition = "char(64)")
     private String tokenHash;
 
@@ -20,7 +23,7 @@ public class RefreshToken extends CreatedOnlyEntity {
     @Column(name = "account_type", length = 10, nullable = false)
     private AccountType accountType;
 
-    @Column(name = "account_id", nullable = false, columnDefinition = "binary(16)")
+    @Column(name = "account_id", nullable = false, columnDefinition = "uuid")
     private UUID accountId;
 
     @Column(name = "remember_me", nullable = false)

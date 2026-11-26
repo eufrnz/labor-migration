@@ -28,7 +28,7 @@ public class JobApplication extends AuditableEntity {
     private ApplicationStatus status = ApplicationStatus.PENDING;
 
     /** 0–100 match score (legacy {@code nota_ia}). */
-    @Column(name = "match_score", nullable = false, columnDefinition = "tinyint")
+    @Column(name = "match_score", nullable = false, columnDefinition = "integer")
     private int matchScore;
 
     @Column(name = "decided_at")

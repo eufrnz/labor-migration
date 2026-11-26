@@ -1,6 +1,10 @@
 spring:
   application:
     name: labor-api
+  config:
+    # Local secrets (DB password, JWT secret) live in backend/.env, which is not committed.
+    # Second entry covers running from the repository root (e.g. the IDE's default working directory).
+    import: optional:file:.env[.properties],optional:file:backend/.env[.properties]
   profiles:
     default: dev
   datasource:
@@ -35,7 +39,7 @@ spring:
       enabled: true
 
 server:
-  port: ${PORT:8080}
+  port: ${PORT:8081}
   forward-headers-strategy: framework
   error:
     include-message: never
@@ -53,7 +57,7 @@ labor:
     allowed-origins: ${LABOR_CORS_ORIGINS:http://localhost:3000}
   storage:
     dir: ${LABOR_STORAGE_DIR:./storage}
-    public-url: ${LABOR_PUBLIC_URL:http://localhost:8080}
+    public-url: ${LABOR_PUBLIC_URL:http://localhost:8081}
   geocoding:
     enabled: ${LABOR_GEOCODING_ENABLED:true}
     base-url: https://nominatim.openstreetmap.org

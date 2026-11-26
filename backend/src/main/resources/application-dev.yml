@@ -1,8 +1,8 @@
 # Perfil de desenvolvimento. Segredos continuam vindo do ambiente (ver backend/.env.example).
 spring:
   datasource:
-    url: ${LABOR_DB_URL:jdbc:mysql://localhost:3306/labor?useUnicode=true&characterEncoding=utf8&serverTimezone=America/Sao_Paulo}
-    username: ${LABOR_DB_USER:labor}
+    url: ${LABOR_DB_URL:jdbc:postgresql://localhost:5432/labor}
+    username: ${LABOR_DB_USER:postgres}
     password: ${LABOR_DB_PASSWORD}
 
 logging:

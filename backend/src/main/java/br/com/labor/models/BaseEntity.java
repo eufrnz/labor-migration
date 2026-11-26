@@ -19,7 +19,7 @@ import org.springframework.data.domain.Persistable;
 public abstract class BaseEntity implements Persistable<UUID> {
 
     @Id
-    @Column(name = "id", columnDefinition = "binary(16)", nullable = false, updatable = false)
+    @Column(name = "id", columnDefinition = "uuid", nullable = false, updatable = false)
     private UUID id = UuidV7.next();
 
     @Transient

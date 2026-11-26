@@ -1,5 +1,7 @@
 package br.com.labor.models;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import br.com.labor.models.AuditableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -11,6 +13,7 @@ import java.util.Objects;
 @Table(name = "addresses")
 public class Address extends AuditableEntity {
 
+    @JdbcTypeCode(SqlTypes.CHAR)
     @Column(name = "zip_code", length = 8, nullable = false, columnDefinition = "char(8)")
     private String zipCode;
 
@@ -26,6 +29,7 @@ public class Address extends AuditableEntity {
     @Column(name = "city", length = 50, nullable = false)
     private String city;
 
+    @JdbcTypeCode(SqlTypes.CHAR)
     @Column(name = "state", length = 2, nullable = false, columnDefinition = "char(2)")
     private String state;
 

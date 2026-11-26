@@ -16,7 +16,7 @@ labor:
 
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/labor_test
+    url: jdbc:postgresql://localhost:5432/labor_test
     username: test
     password: test
   mail:

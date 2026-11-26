@@ -1,5 +1,7 @@
 package br.com.labor.models;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import br.com.labor.models.Account;
 import br.com.labor.models.AccountType;
 import jakarta.persistence.Column;
@@ -12,6 +14,7 @@ import jakarta.persistence.Table;
 public class Company extends Account {
 
     /** Digits only. */
+    @JdbcTypeCode(SqlTypes.CHAR)
     @Column(name = "cnpj", length = 14, nullable = false, columnDefinition = "char(14)")
     private String cnpj;
 

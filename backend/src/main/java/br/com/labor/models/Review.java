@@ -25,7 +25,7 @@ public class Review extends AuditableEntity {
     @Column(name = "author_type", length = 10, nullable = false)
     private AccountType authorType;
 
-    @Column(name = "rating", nullable = false, columnDefinition = "tinyint")
+    @Column(name = "rating", nullable = false, columnDefinition = "integer")
     private int rating;
 
     @Column(name = "comment", length = 1000)

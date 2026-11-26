@@ -16,7 +16,7 @@ import {
  *  2. Optimistic route protection, equivalent to the legacy auth:web / auth:empresa / guest middlewares.
  * Real authorization always happens in the API.
  */
-const API_URL = (process.env.LABOR_API_URL ?? "http://localhost:8080").replace(/\/+$/, "");
+const API_URL = (process.env.LABOR_API_URL ?? "http://localhost:8081").replace(/\/+$/, "");
 const SECURE = (process.env.LABOR_SECURE_COOKIES ?? "false") === "true";
 
 /** Pages only for visitors (logged users are sent to their dashboard, like the legacy "guest" middleware). */

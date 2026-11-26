@@ -1,5 +1,7 @@
 package br.com.labor.models;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import br.com.labor.models.Account;
 import br.com.labor.models.AccountType;
 import br.com.labor.models.Skill;
@@ -24,6 +26,7 @@ public class Worker extends Account {
     private String username;
 
     /** Digits only. */
+    @JdbcTypeCode(SqlTypes.CHAR)
     @Column(name = "cpf", length = 11, nullable = false, columnDefinition = "char(11)")
     private String cpf;
 
